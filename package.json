@@ -37,16 +37,16 @@
   "cloudflare": {
     "bindings": {
       "GLYPHYARD_NAME": {
-        "description": "Optional. Name shown in the header and page title. Default: **Glyphyard**."
+        "description": "Name shown in the header and page title."
       },
       "GLYPHYARD_FAMILIES": {
-        "description": "Optional. Comma-separated families to serve, e.g. `Inter,Playfair Display`. Empty serves every Google Font."
+        "description": "`*` serves every Google Font. To limit it, list families separated by commas, e.g. `Inter,Playfair Display`."
       },
       "GLYPHYARD_ALLOWED_ORIGINS": {
-        "description": "Optional but recommended for a public instance: comma-separated sites allowed to embed your fonts, e.g. `example.com` (subdomains included)."
+        "description": "`*` lets any site embed your fonts. Recommended for a public instance: list your sites instead, e.g. `example.com` (subdomains included)."
       },
       "GLYPHYARD_SPILLCHECK_BADGE": {
-        "description": "Optional. `1` shows a [Spillcheck](https://spillcheck.patrickob.tech) privacy badge in the footer."
+        "description": "`1` shows a [Spillcheck](https://spillcheck.patrickob.tech) privacy badge in the footer; `0` hides it."
       }
     }
   }

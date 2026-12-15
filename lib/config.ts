@@ -1,10 +1,14 @@
 export const instanceName = process.env.GLYPHYARD_NAME?.trim() || 'Glyphyard';
 
+// Empty or "*" means "no limit". The "*" form exists for setup screens, such
+// as Cloudflare's deploy button, that won't accept an empty value.
+const unlimited = (raw: string | undefined) => !raw || raw === '*';
+
 /** Families this instance may serve, or null when every Google Font is allowed. */
 export const allowedFamilies: Set<string> | null = (() => {
   const raw = process.env.GLYPHYARD_FAMILIES?.trim();
-  if (!raw) return null;
-  return new Set(raw.split(',').map(normalize).filter(Boolean));
+  if (unlimited(raw)) return null;
+  return new Set(raw!.split(',').map(normalize).filter(Boolean));
 })();
 
 export function normalize(family: string) {
@@ -27,8 +31,8 @@ export function isFamilyAllowed(family: string) {
  */
 export const embedOrigins: string[] | null = (() => {
   const raw = process.env.GLYPHYARD_ALLOWED_ORIGINS?.trim();
-  if (!raw) return null;
-  return raw
+  if (unlimited(raw)) return null;
+  return raw!
     .split(',')
     .map((h) => h.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, ''))
     .filter(Boolean);
