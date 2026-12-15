@@ -35,7 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <Analytics />
+        {/* Vercel Web Analytics only exists on Vercel; elsewhere its script 404s. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

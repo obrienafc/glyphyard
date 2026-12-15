@@ -16,6 +16,7 @@ Google Fonts, but your visitors only ever talk to your domain.
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fobrienafc%2Fglyphyard&project-name=glyphyard&env=GLYPHYARD_NAME&envDescription=Name%20shown%20in%20the%20header%20(optional))
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/obrienafc/glyphyard)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/obrienafc/glyphyard)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/obrienafc/glyphyard)
 
 ## Features
 
@@ -54,9 +55,20 @@ Google Fonts, but your visitors only ever talk to your domain.
 | **Vercel** | The reference setup; the public demo runs here. Fonts are cached on Vercel's CDN. |
 | **Netlify** | Works as-is; fonts are cached on Netlify's CDN. |
 | **Render** | Uses `render.yaml` (Starter plan; Free sleeps when idle, which stalls font loading). Render has no CDN cache in front by default, so each font request goes to Google; put Cloudflare in front for busy sites. |
+| **Cloudflare** | Runs on Workers through [OpenNext](https://opennext.js.org/cloudflare) (`wrangler.jsonc`); the free plan is enough. Cloudflare doesn't cache what a Worker returns, so Glyphyard stores CSS and font files in Cloudflare's cache itself. Use a custom domain: Cloudflare doesn't promise that cache on `*.workers.dev` addresses. Settings go in the Worker's **Variables and Secrets**. |
 
 Set environment variables (see [Configuration](#configuration)) in the host's
 dashboard.
+
+To deploy to Cloudflare from your own machine instead of the button:
+
+```bash
+npm install
+npx wrangler login
+npm run deploy
+```
+
+`npm run preview` runs the same build locally in Cloudflare's runtime.
 
 Or run it on any host with Node 20+:
 
