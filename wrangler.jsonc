@@ -1,0 +1,24 @@
+// Cloudflare Workers config, used by `npm run deploy` and the Deploy to
+// Cloudflare button. Vercel, Netlify and Render ignore it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glyphyard",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    // Node.js APIs, which Next.js needs
+    "nodejs_compat",
+    // fetch() may only reach public addresses
+    "global_fetch_strictly_public"
+  ],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "glyphyard" }],
+  // The same settings as on other hosts; see the README. Empty means default.
+  "vars": {
+    "GLYPHYARD_NAME": "",
+    "GLYPHYARD_FAMILIES": "",
+    "GLYPHYARD_ALLOWED_ORIGINS": "",
+    "GLYPHYARD_SPILLCHECK_BADGE": ""
+  },
+  "observability": { "enabled": true }
+}

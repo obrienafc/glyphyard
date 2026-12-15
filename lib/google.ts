@@ -1,4 +1,5 @@
 import { allowedFamilies, embedOrigins, isEmbedAllowed, isFamilyAllowed, slug } from './config';
+import { cached, store } from './edge-cache';
 
 const CSS_ORIGIN = 'https://fonts.googleapis.com';
 const FILE_ORIGIN = 'https://fonts.gstatic.com';
@@ -50,9 +51,13 @@ export async function proxyCss(api: 'css' | 'css2', request: Request) {
   const blocked = families.filter((f) => !isFamilyAllowed(f));
   if (blocked.length) return cssError(403, `not served by this instance: ${blocked.join(', ')}`);
 
+  const source = `${CSS_ORIGIN}/${api}?${params}`;
+  const hit = await cached(source);
+  if (hit) return withHeaders(hit);
+
   let upstream: Response;
   try {
-    upstream = await fetch(`${CSS_ORIGIN}/${api}?${params}`, {
+    upstream = await fetch(source, {
       headers: { 'User-Agent': USER_AGENT },
       cache: 'no-store',
     });
@@ -73,7 +78,7 @@ export async function proxyCss(api: 'css' | 'css2', request: Request) {
   // works on any domain without knowing the hostname.
   const css = body.replaceAll(FILE_ORIGIN, '');
 
-  return new Response(css, {
+  const response = new Response(css, {
     headers: {
       'Content-Type': 'text/css; charset=utf-8',
       'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
@@ -81,6 +86,16 @@ export async function proxyCss(api: 'css' | 'css2', request: Request) {
       ...VARY,
     },
   });
+  await store(source, response);
+  return response;
+}
+
+/** A cached response with this request's CORS and Vary headers. */
+function withHeaders(response: Response) {
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries({ ...CORS, ...VARY })) headers.set(k, v);
+  headers.set('X-Glyphyard-Cache', 'hit');
+  return new Response(response.body, { status: response.status, headers });
 }
 
 /** Proxies a font file from fonts.gstatic.com. Paths there are versioned, so they never change. */
@@ -97,9 +112,13 @@ export async function proxyFile(request: Request) {
     if (kind !== 's' || !allowed) return new Response('Not found', { status: 404 });
   }
 
+  const source = `${FILE_ORIGIN}${url.pathname}${url.search}`;
+  const hit = await cached(source);
+  if (hit) return withHeaders(hit);
+
   let upstream: Response;
   try {
-    upstream = await fetch(`${FILE_ORIGIN}${url.pathname}${url.search}`, { cache: 'no-store' });
+    upstream = await fetch(source, { cache: 'no-store' });
   } catch {
     return new Response('Bad gateway', { status: 502 });
   }
@@ -107,7 +126,7 @@ export async function proxyFile(request: Request) {
     return new Response('Not found', { status: upstream.status === 404 ? 404 : 502 });
   }
 
-  return new Response(upstream.body, {
+  const response = new Response(upstream.body, {
     headers: {
       'Content-Type': upstream.headers.get('Content-Type') ?? 'font/woff2',
       'Cache-Control': 'public, max-age=31536000, immutable',
@@ -115,4 +134,6 @@ export async function proxyFile(request: Request) {
       ...VARY,
     },
   });
+  await store(source, response);
+  return response;
 }
