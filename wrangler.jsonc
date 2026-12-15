@@ -13,12 +13,14 @@
   ],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "glyphyard" }],
-  // The same settings as on other hosts; see the README. Empty means default.
+  // The same settings as on other hosts; see the README. Cloudflare's setup
+  // screen requires a value for each, so the defaults are spelled out:
+  // "*" means every font, or any site.
   "vars": {
-    "GLYPHYARD_NAME": "",
-    "GLYPHYARD_FAMILIES": "",
-    "GLYPHYARD_ALLOWED_ORIGINS": "",
-    "GLYPHYARD_SPILLCHECK_BADGE": ""
+    "GLYPHYARD_NAME": "Glyphyard",
+    "GLYPHYARD_FAMILIES": "*",
+    "GLYPHYARD_ALLOWED_ORIGINS": "*",
+    "GLYPHYARD_SPILLCHECK_BADGE": "0"
   },
   "observability": { "enabled": true }
 }

@@ -85,8 +85,8 @@ Set these as environment variables and redeploy. See `.env.example`.
 | Variable             | Default     | Description |
 | -------------------- | ----------- | ----------- |
 | `GLYPHYARD_NAME`     | `Glyphyard` | Name shown in the header and page title. |
-| `GLYPHYARD_FAMILIES` | *(all)*     | Comma-separated allowlist, e.g. `Inter,Playfair Display`. When set, only these families are listed and served. |
-| `GLYPHYARD_ALLOWED_ORIGINS` | *(any site)* | Comma-separated sites allowed to embed your fonts, e.g. `example.com` (subdomains included). Other sites get a 403 with a note to deploy their own. Requests without an `Origin`/`Referer` (privacy tools) are still served. |
+| `GLYPHYARD_FAMILIES` | *(all)*     | Comma-separated allowlist, e.g. `Inter,Playfair Display`. When set, only these families are listed and served. Empty or `*` serves all. |
+| `GLYPHYARD_ALLOWED_ORIGINS` | *(any site)* | Comma-separated sites allowed to embed your fonts, e.g. `example.com` (subdomains included). Other sites get a 403 with a note to deploy their own. Requests without an `Origin`/`Referer` (privacy tools) are still served. Empty or `*` allows any site. |
 | `GLYPHYARD_SPILLCHECK_BADGE` | off | `1` shows a [Spillcheck](https://spillcheck.patrickob.tech) privacy badge in the footer. Off by default because it loads an image from Spillcheck. |
 
 If your instance is public, set `GLYPHYARD_ALLOWED_ORIGINS` (or
