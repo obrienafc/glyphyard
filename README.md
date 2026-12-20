@@ -8,7 +8,7 @@ Google Fonts, but your visitors only ever talk to your domain.
 
 **[Live demo →](https://glyphyard.patrickob.tech)**
 
-[![Glyphyard showing serif fonts previewed with custom text](docs/screenshot.png)](https://glyphyard.patrickob.tech)
+[![Glyphyard showing serif fonts previewed with custom text, on the dark theme](docs/screenshot.png)](https://glyphyard.patrickob.tech)
 
 > The demo is open so you can try it. For your own sites, deploy your own
 > instance. That's the whole point.

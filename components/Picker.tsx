@@ -161,8 +161,10 @@ export function Picker({ fonts, name, restricted, updated, embedOrigins, showBad
       <nav className="navbar">
         <div className="wrap navbar-inner">
           <a className="brand" href="/">
-            <Logo />
             <span className="brand-name">{name}</span>
+            <span className="brand-dot" aria-hidden>
+              .
+            </span>
           </a>
           <label className="search">
             <SearchIcon />
@@ -740,17 +742,6 @@ function Code({ value }: { value: string }) {
         {copied ? 'Copied' : 'Copy'}
       </button>
     </div>
-  );
-}
-
-function Logo() {
-  return (
-    <svg className="logo" viewBox="0 0 28 28" aria-hidden>
-      <rect width="28" height="28" rx="7" fill="currentColor" />
-      <text x="14" y="20" textAnchor="middle" fontSize="16" fontWeight="600" fill="var(--bg)" fontFamily="Georgia, serif">
-        g
-      </text>
-    </svg>
   );
 }
 
