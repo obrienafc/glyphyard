@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { THEME_KEY } from '@/lib/theme';
-import { instanceName } from '@/lib/config';
+import { instanceName, isFamilyAllowed } from '@/lib/config';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -28,8 +29,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
+        {/* The UI font on Windows and other non-Apple systems, served by this instance
+            itself. Skipped when GLYPHYARD_FAMILIES leaves Inter out; Segoe UI is next. */}
+        {isFamilyAllowed('Inter') && (
+          <link rel="stylesheet" href="/css2?family=Inter:wght@400;500;600;700&display=swap" />
+        )}
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics only exists on Vercel; elsewhere its script 404s. */}
+        {process.env.VERCEL && <Analytics />}
+      </body>
     </html>
   );
 }
